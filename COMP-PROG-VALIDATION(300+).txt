@@ -1,0 +1,392 @@
+using System;
+using System.Linq;
+
+class Program
+{
+    static void Main()
+    {
+        // MAIN MENU
+        Console.WriteLine("======================================================");
+        Console.WriteLine("           WEEKLY TEMPERATURE ANALYZER");
+        Console.WriteLine("======================================================");
+        Console.WriteLine("[1] Start Temperature Computation");
+        Console.WriteLine("[2] Exit Program");
+        Console.Write("Enter your choice: ");
+
+        int choice;
+
+        while (!int.TryParse(Console.ReadLine(), out choice) || (choice != 1 && choice != 2))
+        {
+            Console.Write("Invalid choice! Enter 1 or 2: ");
+        }
+
+        if (choice == 2)
+        {
+            Console.WriteLine("Program exited.");
+            return;
+        }
+
+        Console.WriteLine();
+        Console.WriteLine("Please enter the temperature for each day of the week:");
+        Console.WriteLine("======================================================");
+
+        // TEMPERATURE INPUT WITH VALIDATION
+        double mon = GetValidTemperature("Monday");
+        double tues = GetValidTemperature("Tuesday");
+        double wed = GetValidTemperature("Wednesday");
+        double thurs = GetValidTemperature("Thursday");
+        double fri = GetValidTemperature("Friday");
+        double sat = GetValidTemperature("Saturday");
+        double sun = GetValidTemperature("Sunday");
+
+        double[] temperatures = { mon, tues, wed, thurs, fri, sat, sun };
+
+        string[] days = { "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday" };
+
+        Console.WriteLine();
+        Console.WriteLine("======================================================");
+        Console.WriteLine();
+        Console.WriteLine("Monday: " + mon + "°C");
+        Console.WriteLine("Tuesday: " + tues + "°C");
+        Console.WriteLine("Wednesday: " + wed + "°C");
+        Console.WriteLine("Thursday: " + thurs + "°C");
+        Console.WriteLine("Friday: " + fri + "°C");
+        Console.WriteLine("Saturday: " + sat + "°C");
+        Console.WriteLine("Sunday: " + sun + "°C");
+
+        Console.WriteLine();
+        Console.WriteLine("======================================================");
+
+        // DISPLAY UNIT VALIDATION
+        string unit;
+
+        Console.Write("Which Temperature unit would you like to convert to? (C/F/K): ");
+        unit = Console.ReadLine().ToLower();
+
+        while (unit != "c" && unit != "f" && unit != "k")
+        {
+            Console.Write("Invalid unit! Please enter C, F, or K: ");
+            unit = Console.ReadLine().ToLower();
+        }
+
+        // TEMPERATURE CONVERSION
+        if (unit == "c")
+        {
+            Console.WriteLine("Showing the temperatures in Celsius.");
+            Console.WriteLine("The temperatures in Celsius are:");
+            Console.WriteLine("Monday: " + mon + "°C");
+            Console.WriteLine("Tuesday: " + tues + "°C");
+            Console.WriteLine("Wednesday: " + wed + "°C");
+            Console.WriteLine("Thursday: " + thurs + "°C");
+            Console.WriteLine("Friday: " + fri + "°C");
+            Console.WriteLine("Saturday: " + sat + "°C");
+            Console.WriteLine("Sunday: " + sun + "°C");
+        }
+        else if (unit == "f")
+        {
+            Console.WriteLine("Showing the temperatures in Fahrenheit.");
+            Console.WriteLine("The temperatures in Fahrenheit are:");
+
+            double monf = (mon * 9 / 5) + 32;
+            double tuesf = (tues * 9 / 5) + 32;
+            double wedf = (wed * 9 / 5) + 32;
+            double thursf = (thurs * 9 / 5) + 32;
+            double frif = (fri * 9 / 5) + 32;
+            double satf = (sat * 9 / 5) + 32;
+            double sunf = (sun * 9 / 5) + 32;
+
+            Console.WriteLine("Monday: " + monf + "°F");
+            Console.WriteLine("Tuesday: " + tuesf + "°F");
+            Console.WriteLine("Wednesday: " + wedf + "°F");
+            Console.WriteLine("Thursday: " + thursf + "°F");
+            Console.WriteLine("Friday: " + frif + "°F");
+            Console.WriteLine("Saturday: " + satf + "°F");
+            Console.WriteLine("Sunday: " + sunf + "°F");
+        }
+        else if (unit == "k")
+        {
+            Console.WriteLine("Showing the temperatures in Kelvin.");
+            Console.WriteLine();
+            Console.WriteLine("The temperatures in Kelvin are:");
+
+            double monk = mon + 273.15;
+            double tuesk = tues + 273.15;
+            double wedk = wed + 273.15;
+            double thursk = thurs + 273.15;
+            double frik = fri + 273.15;
+            double satk = sat + 273.15;
+            double sunk = sun + 273.15;
+
+            Console.WriteLine("Monday: " + monk + "K");
+            Console.WriteLine("Tuesday: " + tuesk + "K");
+            Console.WriteLine("Wednesday: " + wedk + "K");
+            Console.WriteLine("Thursday: " + thursk + "K");
+            Console.WriteLine("Friday: " + frik + "K");
+            Console.WriteLine("Saturday: " + satk + "K");
+            Console.WriteLine("Sunday: " + sunk + "K");
+        }
+
+        Console.WriteLine();
+        Console.WriteLine("======================================================");
+
+        // DAILY TEMPERATURE REPORT
+        int hotDays = 0;
+        int comfortableDays = 0;
+        int chillyDays = 0;
+
+        Console.WriteLine("Daily temperature Report:");
+        Console.WriteLine();
+
+        for (int i = 0; i < days.Length; i++)
+        {
+            if (temperatures[i] >= 30)
+            {
+                Console.WriteLine(days[i] + ": The weather feels warm or very hot.");
+                Console.WriteLine("Best clothes to wear: Sando, cotton shorts, tsinelas, and cap/sunglasses.");
+
+                if (days[i] == "Saturday")
+                {
+                    Console.WriteLine("Best thing to do: Go swimming or eat halo-halo, stay in the shade, and drink cold water.");
+                }
+                else
+                {
+                    Console.WriteLine("Best thing to do: Eat halo-halo, stay in the shade, and drink lots of cold water.");
+                }
+
+                hotDays++;
+                Console.WriteLine();
+            }
+            else if (temperatures[i] > 20 && temperatures[i] < 30)
+            {
+                Console.WriteLine(days[i] + ": The weather is generally comfortable.");
+                Console.WriteLine("Best clothes to wear: Presko cotton t-shirt, maong or shorts, and sneakers or tsinelas.");
+                Console.WriteLine("Best thing to do: Go for a walk, play basketball, or tambay outside with friends.");
+
+                comfortableDays++;
+                Console.WriteLine();
+            }
+            else
+            {
+                Console.WriteLine(days[i] + ": The air feels cool or chilly.");
+
+                if (days[i] == "Saturday")
+                {
+                    Console.WriteLine("Best clothes to wear: Makapal na jacket or hoodie, maong or jogging pants, and medyas.");
+                    Console.WriteLine("Best thing to do: Drink hot tsokolate or champorado and stay cozy at home.");
+                }
+                else
+                {
+                    Console.WriteLine("Best clothes to wear: Hoodie or jacket, maong or jogging pants, and medyas with sneakers.");
+                    Console.WriteLine("Best thing to do: Drink hot coffee or tsokolate, eat hot lugaw, and relax indoors.");
+                }
+
+                chillyDays++;
+                Console.WriteLine();
+            }
+        }
+
+        Console.WriteLine();
+        Console.WriteLine("======================================================");
+
+        // WEEKLY AVERAGE COMPUTATION
+        Console.WriteLine("Weekly Average Computation:");
+
+        double sum = mon + tues + wed + thurs + fri + sat + sun;
+        double averageC = sum / 7;
+        double averageF = (averageC * 9 / 5) + 32;
+        double averageK = averageC + 273.15;
+
+        if (unit == "c")
+        {
+            Console.WriteLine("The weekly average temperature is: " + averageC.ToString("F2") + "°C");
+        }
+        else if (unit == "f")
+        {
+            Console.WriteLine("The weekly average temperature is: " + averageF.ToString("F2") + "°F");
+        }
+        else if (unit == "k")
+        {
+            Console.WriteLine("The weekly average temperature is: " + averageK.ToString("F2") + "K");
+        }
+
+        Console.WriteLine();
+        Console.WriteLine("======================================================");
+
+        // HOTTEST AND COLDEST DAY
+        Console.WriteLine("Hottest and Coldest day of the week:");
+
+        double hottest = temperatures.Max();
+        double coldest = temperatures.Min();
+
+        int hottestIndex = Array.IndexOf(temperatures, hottest);
+        int coldestIndex = Array.IndexOf(temperatures, coldest);
+
+        double hottestConverted = 0;
+        double coldestConverted = 0;
+
+        if (unit == "c")
+        {
+            hottestConverted = hottest;
+            coldestConverted = coldest;
+
+            Console.WriteLine("Hottest Day: " + days[hottestIndex] + " - " + hottestConverted + "°C");
+            Console.WriteLine("Coldest Day: " + days[coldestIndex] + " - " + coldestConverted + "°C");
+        }
+        else if (unit == "f")
+        {
+            hottestConverted = (hottest * 9 / 5) + 32;
+            coldestConverted = (coldest * 9 / 5) + 32;
+
+            Console.WriteLine("Hottest Day: " + days[hottestIndex] + " - " + hottestConverted + "°F");
+            Console.WriteLine("Coldest Day: " + days[coldestIndex] + " - " + coldestConverted + "°F");
+        }
+        else if (unit == "k")
+        {
+            hottestConverted = hottest + 273.15;
+            coldestConverted = coldest + 273.15;
+
+            Console.WriteLine("Hottest Day: " + days[hottestIndex] + " - " + hottestConverted + "K");
+            Console.WriteLine("Coldest Day: " + days[coldestIndex] + " - " + coldestConverted + "K");
+        }
+
+        Console.WriteLine();
+        Console.WriteLine("======================================================");
+
+        // TEMPERATURE RANGE COMPUTATION
+        Console.WriteLine("Temperature Range Computation:");
+
+        double range = hottest - coldest;
+
+        if (unit == "c")
+        {
+            Console.WriteLine("The temperature range for the week is: " + range + "°C");
+        }
+        else if (unit == "f")
+        {
+            double rangeF = range * 9 / 5;
+            Console.WriteLine("The temperature range for the week is: " + rangeF + "°F");
+        }
+        else if (unit == "k")
+        {
+            Console.WriteLine("The temperature range for the week is: " + range + "K");
+        }
+
+        Console.WriteLine();
+        Console.WriteLine("======================================================");
+
+        // TEMPERATURE CLASSIFICATION
+        Console.WriteLine("Temperature Classification:");
+        Console.WriteLine();
+
+        for (int i = 0; i < days.Length; i++)
+        {
+            Console.Write(days[i] + ": ");
+
+            if (temperatures[i] >= 30)
+            {
+                Console.Write("Hot");
+            }
+            else if (temperatures[i] > 20 && temperatures[i] < 30)
+            {
+                Console.Write("Comfortable");
+            }
+            else
+            {
+                Console.Write("Chilly");
+            }
+
+            // Comparison with weekly average
+            if (temperatures[i] > averageC)
+            {
+                Console.WriteLine(" | Above Weekly Average");
+            }
+            else if (temperatures[i] < averageC)
+            {
+                Console.WriteLine(" | Below Weekly Average");
+            }
+            else
+            {
+                Console.WriteLine(" | Equal to Weekly Average");
+            }
+        }
+
+        Console.WriteLine();
+        Console.WriteLine("======================================================");
+
+        // WEEKLY OUTFIT AND WEATHER SUMMARY
+        Console.WriteLine("Weekly Outfit & Weather Summary:");
+        Console.WriteLine("Hot days: " + hotDays);
+        Console.WriteLine("Comfortable days: " + comfortableDays);
+        Console.WriteLine("Chilly days: " + chillyDays);
+        Console.WriteLine();
+
+        if (hotDays >= 4)
+        {
+            Console.WriteLine("Weekly Tip: Mostly mainit this week! Wear presko clothes like sando, bring a face towel, and drink plenty of water.");
+        }
+        else if (chillyDays >= 4)
+        {
+            Console.WriteLine("Weekly Tip: Mostly malamig this week! Always bring a hoodie or jacket when going out.");
+        }
+        else
+        {
+            Console.WriteLine("Weekly Tip: Mixed weather this week! Bring an extra t-shirt and a light jacket just in case.");
+        }
+
+        Console.WriteLine();
+        Console.WriteLine("======================================================");
+
+        // VISUAL TEMPERATURE REPRESENTATION
+        Console.WriteLine("Visual Temperature Representation:");
+        Console.WriteLine();
+
+        for (int i = 0; i < days.Length; i++)
+        {
+            double convertedTemp = temperatures[i];
+
+            if (unit == "c")
+            {
+                convertedTemp = temperatures[i];
+                Console.Write(days[i] + " (" + convertedTemp.ToString("F2") + "°C): ");
+            }
+            else if (unit == "f")
+            {
+                convertedTemp = (temperatures[i] * 9 / 5) + 32;
+                Console.Write(days[i] + " (" + convertedTemp.ToString("F2") + "°F): ");
+            }
+            else if (unit == "k")
+            {
+                convertedTemp = temperatures[i] + 273.15;
+                Console.Write(days[i] + " (" + convertedTemp.ToString("F2") + "K):  ");
+            }
+
+            int barLength = (int)Math.Round(convertedTemp / 5);
+
+            for (int j = 0; j < barLength; j++)
+            {
+                Console.Write("#");
+            }
+
+            Console.WriteLine();
+        }
+
+        Console.WriteLine();
+        Console.WriteLine("======================================================");
+        Console.WriteLine("Analyzation completed.");
+    }
+
+    // INPUT VALIDATION METHOD
+    static double GetValidTemperature(string day)
+    {
+        double temperature;
+
+        Console.Write("Temperature for " + day + ": ");
+
+        while (!double.TryParse(Console.ReadLine(), out temperature))
+        {
+            Console.Write("Invalid input! Please enter a valid number for " + day + ": ");
+        }
+
+        return temperature;
+    }
+}
